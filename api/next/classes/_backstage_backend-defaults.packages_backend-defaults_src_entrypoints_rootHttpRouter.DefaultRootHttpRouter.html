@@ -21,7 +21,7 @@
 <ul class="tsd-hierarchy">
 <li><a href="../interfaces/_backstage_backend-plugin-api.index.RootHttpRouterService.html" class="tsd-signature-type tsd-kind-interface">RootHttpRouterService</a></li></ul></section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/NinetyOne-GitHub/ny1-backstage/blob/6e110ec82418f162b9395f9c3ca8e5dc2b234565/packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts#L57">packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts:57</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/NinetyOne-GitHub/ny1-backstage/blob/dbc152074003100d2f78227212273c7c89b52238/packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts#L69">packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts:69</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -41,22 +41,26 @@
 <h3 class="tsd-anchor-link" id="addwebsockethandler"><span>add<wbr/>Web<wbr/>Socket<wbr/>Handler</span><a href="#addwebsockethandler" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="addwebsockethandler-1"><span class="tsd-kind-call-signature">addWebSocketHandler</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">input</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/_backstage_backend-plugin-api.index.RootHttpRouterServiceWebSocketHandler.html" class="tsd-signature-type tsd-kind-interface">RootHttpRouterServiceWebSocketHandler</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#addwebsockethandler-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="addwebsockethandler-1"><span class="tsd-kind-call-signature">addWebSocketHandler</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#addwebsockethandlerpath">Path</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">input</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/_backstage_backend-plugin-api.index.RootHttpRouterServiceWebSocketHandler.html" class="tsd-signature-type tsd-kind-interface">RootHttpRouterServiceWebSocketHandler</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#addwebsockethandlerpath">Path</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#addwebsockethandler-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Registers an exact-path upgrade handler. Unmatched upgrades receive 404
-only when this router is the server's sole upgrade listener; otherwise,
-other listeners retain ownership. Multiple listeners produce a warning.
-Express-only upgrade handlers must migrate to registered routes because
-server-level upgrades bypass Express routing.</p>
+<div class="tsd-comment tsd-typography"><p>Registers an upgrade handler. Upgrades that match no registered
+path are left to other upgrade listeners when there are any. Otherwise,
+they are handled as regular requests, for example by Express routes.
+Multiple listeners produce a warning. Prefer registered routes over
+Express routes for new upgrade handlers.</p>
 </div>
+<section class="tsd-panel">
+<h4>Type Parameters</h4>
+<ul class="tsd-type-parameter-list">
+<li><span id="addwebsockethandlerpath"><span class="tsd-kind-type-parameter">Path</span> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">string</span></span></li></ul></section>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">input</span>: <a href="../interfaces/_backstage_backend-plugin-api.index.RootHttpRouterServiceWebSocketHandler.html" class="tsd-signature-type tsd-kind-interface">RootHttpRouterServiceWebSocketHandler</a></span></li></ul></div>
+<li><span><span class="tsd-kind-parameter">input</span>: <a href="../interfaces/_backstage_backend-plugin-api.index.RootHttpRouterServiceWebSocketHandler.html" class="tsd-signature-type tsd-kind-interface">RootHttpRouterServiceWebSocketHandler</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#addwebsockethandlerpath">Path</a><span class="tsd-signature-symbol">&gt;</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/_backstage_backend-plugin-api.index.RootHttpRouterService.html">RootHttpRouterService</a>.<a href="../interfaces/_backstage_backend-plugin-api.index.RootHttpRouterService.html#addwebsockethandler">addWebSocketHandler</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/NinetyOne-GitHub/ny1-backstage/blob/6e110ec82418f162b9395f9c3ca8e5dc2b234565/packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts#L145">packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts:145</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/NinetyOne-GitHub/ny1-backstage/blob/dbc152074003100d2f78227212273c7c89b52238/packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts#L165">packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts:165</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="handler"><span>handler</span><a href="#handler" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -65,7 +69,7 @@ server-level upgrades bypass Express routing.</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Handler</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/NinetyOne-GitHub/ny1-backstage/blob/6e110ec82418f162b9395f9c3ca8e5dc2b234565/packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts#L230">packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts:230</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/NinetyOne-GitHub/ny1-backstage/blob/dbc152074003100d2f78227212273c7c89b52238/packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts#L294">packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts:294</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="use"><span>use</span><a href="#use" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -83,7 +87,7 @@ The path is required and may not be empty.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Implementation of <a href="../interfaces/_backstage_backend-plugin-api.index.RootHttpRouterService.html">RootHttpRouterService</a>.<a href="../interfaces/_backstage_backend-plugin-api.index.RootHttpRouterService.html#use">use</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/NinetyOne-GitHub/ny1-backstage/blob/6e110ec82418f162b9395f9c3ca8e5dc2b234565/packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts#L120">packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts:120</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/NinetyOne-GitHub/ny1-backstage/blob/dbc152074003100d2f78227212273c7c89b52238/packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts#L140">packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts:140</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="create"><code class="tsd-tag">Static</code><span>create</span><a href="#create" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -96,7 +100,7 @@ The path is required and may not be empty.</p>
 <li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">options</span>: <a href="../interfaces/_backstage_backend-defaults.packages_backend-defaults_src_entrypoints_rootHttpRouter.DefaultRootHttpRouterOptions.html" class="tsd-signature-type tsd-kind-interface">DefaultRootHttpRouterOptions</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-class">DefaultRootHttpRouter</a></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/NinetyOne-GitHub/ny1-backstage/blob/6e110ec82418f162b9395f9c3ca8e5dc2b234565/packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts#L73">packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts:73</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/NinetyOne-GitHub/ny1-backstage/blob/dbc152074003100d2f78227212273c7c89b52238/packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts#L93">packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts:93</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
